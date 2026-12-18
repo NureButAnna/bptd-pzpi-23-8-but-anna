@@ -1,0 +1,23 @@
+<!-- Вкладка «Перевірка» -->
+<section class="panel" id="tab-check">
+  <div class="card">
+    <h2>Ручна перевірка формул у браузері</h2>
+    <div class="calc">
+      <label>N <input id="cN"></label>
+      <label>E <input id="cE"></label>
+      <label>D <input id="cD"></label>
+      <label>M (число) <input id="cM" value="12345"></label>
+    </div>
+    <div class="row">
+      <button class="btn" id="btnCalcEnc">C = M<sup>E</sup> mod N</button>
+      <button class="btn" id="btnCalcDec">M′ = C<sup>D</sup> mod N</button>
+      <button class="btn ghost" id="btnFillKeys">Підставити ключі пристрою</button>
+    </div>
+    <div class="calc-out" id="calcOut"></div>
+  </div>
+  <div class="card">
+    <h2>Скинути пристрій</h2>
+    <p class="hint">Видаляє ключі, вхідні та журнал лише на цьому пристрої.</p>
+    <button class="btn danger" id="btnReset">Скинути</button>
+  </div>
+</section>

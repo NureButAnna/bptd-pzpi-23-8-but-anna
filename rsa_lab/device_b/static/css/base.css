@@ -1,0 +1,25 @@
+/* base.css — змінні кольорів, базова типографіка */
+
+:root {
+  --accent: #2f6690;
+  --accent-soft: #e8f0f6;
+  --bg: #f5f6f8;
+  --card: #ffffff;
+  --text: #1f2933;
+  --muted: #6b7785;
+  --line: #e3e7ec;
+  --ok: #3a7d5c;
+  --warn: #b5762a;
+  --danger: #b44a4a;
+  --mono: ui-monospace, "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Атрибут hidden має перемагати display з класів (.row тощо) */
+[hidden] { display: none !important; }

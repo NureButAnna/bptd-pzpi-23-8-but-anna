@@ -1,0 +1,47 @@
+/* keys.css — етапи генерації ключів, великі числа */
+
+/* ── Етапи генерації ключів ── */
+.steps { list-style: none; padding: 0; margin: 10px 0 0; counter-reset: s; }
+.steps li {
+  counter-increment: s; position: relative; padding: 10px 0 10px 40px;
+  border-bottom: 1px dashed var(--line);
+}
+.steps li:last-child { border-bottom: 0; }
+.steps li::before {
+  content: counter(s); position: absolute; left: 0; top: 10px; width: 26px; height: 26px;
+  border-radius: 50%; background: var(--accent-soft); color: var(--accent);
+  display: grid; place-items: center; font-weight: 700; font-size: 13px;
+}
+.step-title { font-weight: 600; font-size: 14px; }
+.step-formula { color: var(--muted); font-size: 13px; font-family: var(--mono); }
+
+/* ── Великі числа ── */
+.num {
+  font-family: var(--mono); font-size: 12.5px; background: var(--bg); border-radius: 6px;
+  padding: 6px 8px; margin-top: 4px; word-break: break-all; cursor: pointer; position: relative;
+}
+.num .lbl { color: var(--muted); margin-right: 6px; }
+.num .bits { float: right; color: var(--muted); font-size: 11px; margin-left: 8px; }
+.num.collapsed .full { display: none; }
+.num:not(.collapsed) .short { display: none; }
+
+.keys-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+.key { border-radius: 8px; padding: 12px; border: 1px solid var(--line); min-width: 0; }
+.key.public { background: #f3f8fb; border-color: #d5e3ee; }
+.key.private { background: #fbf6ef; border-color: #eedfc8; }
+.key-title { font-weight: 600; font-size: 13.5px; margin-bottom: 4px; }
+.key.private .key-title { color: var(--warn); }
+
+/* ── Режим генерації: випадково / вручну ── */
+.segmented { margin-top: 8px; display: inline-flex; background: var(--bg); border-radius: 8px; padding: 3px; margin-bottom: 14px; }
+.seg {
+  border: 0; background: none; font: inherit; font-size: 13.5px; padding: 6px 12px;
+  border-radius: 6px; cursor: pointer; color: var(--muted);
+}
+.seg.active { background: #fff; color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.08); font-weight: 600; }
+.manual-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.manual-grid input { font-family: var(--mono); font-size: 13px; }
+.examples { margin-top: 8px; font-size: 13px; color: var(--muted); display: flex; gap: 4px 12px; flex-wrap: wrap; }
+.link { border: 0; background: none; padding: 0; font: inherit; color: var(--accent); cursor: pointer; }
+.link:hover { text-decoration: underline; }
+@media (max-width: 680px) { .manual-grid { grid-template-columns: 1fr; } }

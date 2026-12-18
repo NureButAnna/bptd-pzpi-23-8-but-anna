@@ -1,0 +1,16 @@
+<!-- Вкладка «Надіслати» -->
+<section class="panel" id="tab-send">
+  <div class="card">
+    <h2><span class="step-tag">Крок 3 · відправник</span> Повідомлення для <span id="peerName">отримувача</span></h2>
+    <div class="peer-key" id="peerKeyView"></div>
+    <textarea id="messageText" rows="3" placeholder="Введіть текст повідомлення…">Привіт! Це секретне повідомлення, зашифроване RSA 🔐</textarea>
+    <div class="row end">
+      <span class="hint" id="sendHint"></span>
+      <button class="btn primary" id="btnSend">Зашифрувати і надіслати</button>
+    </div>
+  </div>
+  <div class="card" id="sendSteps" hidden>
+    <h2>Етапи передачі</h2>
+    <ol class="timeline" id="sendTimeline"></ol>
+  </div>
+</section>

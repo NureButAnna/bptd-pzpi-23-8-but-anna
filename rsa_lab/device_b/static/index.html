@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RSA · Пристрій</title>
+<link rel="stylesheet" href="/static/css/base.css">
+<link rel="stylesheet" href="/static/css/layout.css">
+<link rel="stylesheet" href="/static/css/keys.css">
+<link rel="stylesheet" href="/static/css/transfer.css">
+<link rel="stylesheet" href="/static/css/inbox.css">
+<link rel="stylesheet" href="/static/css/tools.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="device">
+    <div class="device-badge" id="deviceBadge">B</div>
+    <div>
+      <div class="device-name" id="deviceName">Пристрій</div>
+      <div class="device-meta" id="deviceMeta">—</div>
+    </div>
+  </div>
+  <div class="status" id="keyStatus"><span class="dot"></span>Ключів немає</div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="keys">1 · Ключі</button>
+  <button class="tab" data-tab="send">2 · Надіслати</button>
+  <button class="tab" data-tab="inbox">3 · Вхідні <span class="count" id="inboxCount">0</span></button>
+  <button class="tab" data-tab="network">Мережа</button>
+  <button class="tab" data-tab="check">Перевірка</button>
+</nav>
+
+<main id="panels"></main>
+
+<div class="toast" id="toast"></div>
+<script type="module" src="/static/js/main.js"></script>
+</body>
+</html>

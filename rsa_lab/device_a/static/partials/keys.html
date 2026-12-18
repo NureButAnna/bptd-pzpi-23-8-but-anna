@@ -1,0 +1,62 @@
+<!-- Вкладка «Ключі» -->
+<section class="panel active" id="tab-keys">
+  <div class="card">
+    <h2><span class="step-tag">Крок 1 · отримувач</span> Генерація відкритого та закритого ключів</h2>
+    <div class="segmented" role="tablist">
+      <button class="seg active" data-mode="random">Випадкові P і Q</button>
+      <button class="seg" data-mode="manual">Ввести P і Q вручну</button>
+    </div>
+
+    <div class="row" id="randomMode">
+      <label>Розмір простих чисел P і Q
+        <select id="primeBits">
+          <option value="16">16 біт</option>
+          <option value="64">64 біт</option>
+          <option value="256">256 біт</option>
+          <option value="512" selected>512 біт (N ≈ 1024 біт)</option>
+          <option value="1024">1024 біт (N ≈ 2048 біт)</option>
+        </select>
+      </label>
+    </div>
+
+    <div id="manualMode" hidden>
+      <div class="manual-grid">
+        <label>P — просте число <input id="manualP" inputmode="numeric" placeholder="напр. 61"></label>
+        <label>Q — просте число <input id="manualQ" inputmode="numeric" placeholder="напр. 53"></label>
+        <label>E — необов'язково <input id="manualE" inputmode="numeric" placeholder="автоматично"></label>
+      </div>
+      <div class="examples">Приклади:
+        <button class="link" data-p="61" data-q="53" data-e="17">61 і 53, E = 17</button>
+        <button class="link" data-p="1009" data-q="1013" data-e="">1009 і 1013</button>
+        <button class="link" data-p="65537" data-q="65539" data-e="">65537 і 65539</button>
+      </div>
+    </div>
+
+    <div class="row end">
+      <button class="btn primary" id="btnGenerate">Згенерувати ключі</button>
+    </div>
+  </div>
+
+  <div class="card" id="keySteps" hidden>
+    <h2>Етапи генерації <span class="muted" id="keyTime"></span></h2>
+    <ol class="steps" id="keyStepsList"></ol>
+    <div class="keys-grid">
+      <div class="key public">
+        <div class="key-title">Відкритий ключ P = (E, N)</div>
+        <div id="pubKeyView"></div>
+      </div>
+      <div class="key private">
+        <div class="key-title">Закритий ключ S = (D, N) · секретний</div>
+        <div id="privKeyView"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card share" id="shareCard" hidden>
+    <h2><span class="step-tag">Крок 2 · отримувач</span> Передайте відкритий ключ відправнику</h2>
+    <div class="row end">
+      <span class="hint" id="shareStatus"></span>
+      <button class="btn primary" id="btnShare">Надіслати відкритий ключ</button>
+    </div>
+  </div>
+</section>

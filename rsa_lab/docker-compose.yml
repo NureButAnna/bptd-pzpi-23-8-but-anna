@@ -1,0 +1,46 @@
+# Два пристрої = два окремі контейнери з власними іменами та IP у мережі lab-net.
+# Кожен може і надсилати, і приймати повідомлення.
+#   Пристрій A:   http://localhost:8001   (каталог device_a/, контейнер device-a, 172.28.0.11)
+#   Пристрій B:   http://localhost:8002   (каталог device_b/, контейнер device-b, 172.28.0.12)
+#   Обидва поруч: http://localhost:8001/dual
+# Між собою пристрої звертаються за іменами: http://device-a:8000 ⇄ http://device-b:8000
+
+name: rsa-lab2
+
+x-common-env: &common-env
+  BIND_HOST: 0.0.0.0
+  PORT: 8000
+  UI_URL_A: http://localhost:8001
+  UI_URL_B: http://localhost:8002
+
+services:
+  device-a:
+    build: ./device_a
+    hostname: device-a
+    environment:
+      <<: *common-env
+      PEER_URL: http://device-b:8000
+    ports:
+      - "8001:8000"
+    networks:
+      lab-net:
+        ipv4_address: 172.28.0.11
+
+  device-b:
+    build: ./device_b
+    hostname: device-b
+    environment:
+      <<: *common-env
+      PEER_URL: http://device-a:8000
+    ports:
+      - "8002:8000"
+    networks:
+      lab-net:
+        ipv4_address: 172.28.0.12
+
+networks:
+  lab-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24
