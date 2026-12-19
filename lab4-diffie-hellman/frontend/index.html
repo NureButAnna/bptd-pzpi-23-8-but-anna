@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Чат - ЛБ4 Діффі-Хеллман</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/chat.css">
+</head>
+<body class="page-chat">
+  <section id="join-view" class="join">
+    <form id="join-form" class="join__card">
+      <h1 class="join__title">Захищений чат</h1>
+      <p class="muted">Обмін ключами за алгоритмом Діффі-Хеллмана між кожною парою учасників.</p>
+      <label class="field">
+        <span class="field__label">Ваше ім'я</span>
+        <input id="join-name" class="input" type="text" maxlength="32" autocomplete="off" required>
+      </label>
+      <button class="button button--primary" type="submit">Увійти в чат</button>
+      <nav class="join__links">
+        <a href="demo.html">Демонстрація на трьох учасниках</a>
+        <a href="observer.html">Канал зв'язку</a>
+      </nav>
+    </form>
+  </section>
+
+  <div id="chat-view" class="chat" hidden>
+    <header class="topbar">
+      <div class="topbar__brand">ЛБ4 · Діффі-Хеллман</div>
+      <div id="self-badge" class="self-badge"></div>
+      <span id="connection-status" class="connection-status"></span>
+      <nav id="mobile-tabs" class="tabs">
+        <button class="tabs__button" type="button" data-tab="messages">Чат</button>
+        <button class="tabs__button" type="button" data-tab="keys">Ключі</button>
+      </nav>
+    </header>
+
+    <div id="chat-layout" class="chat__layout">
+      <aside class="sidebar" data-pane="keys">
+        <section id="parameters-panel" class="panel"></section>
+        <section id="own-keys-panel" class="panel"></section>
+        <section id="participants-panel" class="panel"></section>
+      </aside>
+
+      <main class="conversation" data-pane="messages">
+        <div id="message-list" class="messages"></div>
+        <form id="composer" class="composer">
+          <textarea id="composer-input" class="input composer__input" rows="1"
+                    placeholder="Повідомлення"></textarea>
+          <button class="button button--primary" type="submit">Надіслати</button>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="js/pages/chatPage.js"></script>
+</body>
+</html>

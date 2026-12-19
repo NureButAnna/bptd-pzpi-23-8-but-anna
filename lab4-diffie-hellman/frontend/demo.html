@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Демонстрація - ЛБ4 Діффі-Хеллман</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/demo.css">
+</head>
+<body class="page-demo">
+  <header class="topbar">
+    <div class="topbar__brand">ЛБ4 · Демонстрація чату</div>
+    <span id="participants-counter" class="tag tag--accent"></span>
+    <div class="demo-controls">
+      <button id="remove-participant" class="button button--small" type="button">Прибрати учасника</button>
+      <button id="add-participant" class="button button--primary button--small" type="button">Додати учасника</button>
+    </div>
+    <nav class="topbar__links">
+      <a href="observer.html" target="_blank">Канал зв'язку</a>
+      <a href="index.html" target="_blank">Окрема вкладка</a>
+    </nav>
+  </header>
+
+  <main id="participants-grid" class="demo-grid"></main>
+
+  <script type="module" src="js/pages/demoPage.js"></script>
+</body>
+</html>

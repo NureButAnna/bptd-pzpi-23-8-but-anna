@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Канал зв'язку - ЛБ4 Діффі-Хеллман</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/observer.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__brand">ЛБ4 · Канал зв'язку</div>
+    <span id="connection-status" class="connection-status"></span>
+    <nav class="topbar__links">
+      <a href="demo.html">Демонстрація</a>
+      <a href="index.html">Новий учасник</a>
+    </nav>
+  </header>
+
+  <div class="observer">
+    <div class="observer__column">
+      <section class="panel">
+        <div class="panel__header">
+          <h2 class="panel__title">Загальновідомі параметри</h2>
+        </div>
+        <div id="parameters-values" class="stack"></div>
+        <div class="inline-controls">
+          <select id="bits-select" class="select"></select>
+          <button id="regenerate-button" class="button button--primary" type="button">Згенерувати нові Q і A</button>
+        </div>
+        <p class="panel__hint">Після зміни параметрів кожен учасник генерує нову пару ключів X, Y.</p>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel__title">Відкриті ключі в каналі</h2>
+        <div id="participants-table" class="table-wrapper"></div>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel__title">Пасивна атака: дискретний логарифм</h2>
+        <p id="discrete-log-hint" class="panel__hint"></p>
+        <div class="inline-controls">
+          <select id="discrete-log-select" class="select"></select>
+          <button id="discrete-log-button" class="button" type="button">Знайти X за Y</button>
+        </div>
+        <div id="discrete-log-result" class="stack"></div>
+      </section>
+
+      <section class="panel panel--attack">
+        <div class="panel__header">
+          <h2 class="panel__title">Активна атака man-in-the-middle</h2>
+          <span id="mitm-status" class="tag">вимкнено</span>
+        </div>
+        <label class="switch">
+          <input id="mitm-checkbox" type="checkbox">
+          <span class="switch__track"></span>
+          <span>Підміняти відкриті ключі учасників</span>
+        </label>
+        <div id="mitm-channels" class="table-wrapper"></div>
+      </section>
+    </div>
+
+    <section class="panel observer__log">
+      <div class="panel__header">
+        <h2 class="panel__title">Журнал каналу</h2>
+        <span id="event-counter" class="tag">0</span>
+      </div>
+      <p class="panel__hint">Усе, що бачить противник, який прослуховує канал. Закриті ключі X і спільні ключі K сюди не потрапляють.</p>
+      <div id="channel-log" class="log"></div>
+    </section>
+  </div>
+
+  <script type="module" src="js/pages/observerPage.js"></script>
+</body>
+</html>
