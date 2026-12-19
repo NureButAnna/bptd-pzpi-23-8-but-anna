@@ -1,0 +1,66 @@
+/* Відображення результатів: біти, мітки, таблиці, шкала, гістограма */
+
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th, td { text-align: left; padding: 9px 5px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { color: var(--muted); font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+.kv + table { margin-top: 14px; }
+
+/* Пари «назва — значення» */
+.kv {
+  display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+  gap: 6px 14px; font-size: 13.5px;
+}
+.kv > div:nth-child(odd) { color: var(--muted); }
+
+/* Дайджест побітово */
+.bits { display: inline-flex; gap: 2px; }
+.bits i {
+  display: inline-grid; place-items: center; width: 19px; height: 24px; border-radius: 5px;
+  font: 600 13px var(--mono); font-style: normal;
+  background: var(--panel); border: 1px solid var(--line); color: var(--text);
+}
+.bits i.one  { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent); }
+.bits i.diff { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* Мітка статусу */
+.badge {
+  display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  border: 1px solid var(--line); color: var(--muted); background: #fff;
+}
+.badge.yes { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+
+/* Шкала відсотка з порогом 30% */
+.bar {
+  position: relative; height: 8px; margin-top: 14px; overflow: hidden;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 99px;
+}
+.bar span { position: absolute; inset: 0 auto 0 0; background: var(--accent); }
+.bar em { position: absolute; top: -3px; bottom: -3px; left: 30%; width: 1px; background: var(--text); }
+
+/* Гістограма кількості змінених бітів */
+.hist { display: flex; align-items: flex-end; gap: 4px; height: 90px; margin: 8px 0 20px; }
+.hist div {
+  position: relative; flex: 1; min-height: 2px;
+  background: var(--accent-soft); border: 1px solid var(--accent-line); border-bottom: 0; border-radius: 4px 4px 0 0;
+}
+.hist div b {
+  position: absolute; bottom: -18px; left: 0; right: 0; text-align: center;
+  font: 500 11px var(--mono); color: var(--muted);
+}
+
+/* Компактні біти для 32-бітового внутрішнього стану */
+.bits.small { gap: 1px; }
+.bits.small i { width: 15px; height: 20px; font-size: 11px; border-radius: 3px; }
+.bits.small i:nth-child(8n) { margin-right: 4px; }
+
+/* Середня зміна для кожної позиції тексту; горизонтальна риска — поріг 30% */
+.poschart {
+  position: relative; display: flex; align-items: flex-end; gap: 2px; height: 120px;
+  margin-top: 10px; padding-bottom: 1px; border-bottom: 1px solid var(--line);
+}
+.poschart div { flex: 1; min-width: 3px; background: var(--accent-soft); border: 1px solid var(--accent-line); border-bottom: 0; border-radius: 2px 2px 0 0; }
+.poschart div.low { background: #fff; border-color: var(--text); }
+.poschart em { position: absolute; left: 0; right: 0; bottom: 30%; border-top: 1px dashed var(--text); }
+.poschart em::after { content: "30%"; position: absolute; left: 0; top: -15px; padding-right: 4px; background: #fff; font: 500 10px var(--mono); color: var(--muted); }
+.axis { display: flex; justify-content: space-between; font: 500 11px var(--mono); color: var(--muted); margin-top: 4px; }
+.counter { font: 600 12px var(--mono); color: var(--accent); margin-right: 6px; }

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ЛБ3 — Власна хеш-функція</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/base.css">
+  <link rel="stylesheet" href="/static/css/layout.css">
+  <link rel="stylesheet" href="/static/css/forms.css">
+  <link rel="stylesheet" href="/static/css/results.css">
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Власна <span>хеш-функція</span></h1>
+      <div class="sub">ЛБ3 · Безпека програм і даних · дайджести 2 / 4 / 8 біт</div>
+    </div>
+    <div class="wrap"><nav id="tabs"></nav></div>
+  </header>
+
+  <!-- Вміст вкладок формують модулі з js/tabs -->
+  <main class="wrap" id="app"></main>
+
+  <footer>
+    <div class="wrap">Hi = E<sub>Mi</sub>(H<sub>i−1</sub>) ⊕ H<sub>i−1</sub>, 32-бітовий шифр Фейстеля (8 раундів), MD-доповнення, fmix32, XOR-згортка.</div>
+  </footer>
+
+  <script type="module" src="/static/js/main.js"></script>
+</body>
+</html>

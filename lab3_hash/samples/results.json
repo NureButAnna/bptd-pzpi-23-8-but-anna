@@ -1,0 +1,186 @@
+[
+  {
+    "file": "payment.docx",
+    "size_original": 36808,
+    "size_modified": 36809,
+    "digest_original": {
+      "2": "11",
+      "4": "1010",
+      "8": "01100100"
+    },
+    "digest_modified": {
+      "2": "11",
+      "4": "0101",
+      "8": "00110100"
+    },
+    "collisions": {
+      "2": {
+        "attempts": 5,
+        "seconds": 0.0808,
+        "method": "ZIP: коментар архіву (EOCD)",
+        "nonce": "00000004",
+        "size": 36823,
+        "digest": "11"
+      },
+      "4": {
+        "attempts": 9,
+        "seconds": 0.062,
+        "method": "ZIP: коментар архіву (EOCD)",
+        "nonce": "00000008",
+        "size": 36823,
+        "digest": "1010"
+      },
+      "8": {
+        "attempts": 511,
+        "seconds": 0.0849,
+        "method": "ZIP: коментар архіву (EOCD)",
+        "nonce": "000001fe",
+        "size": 36823,
+        "digest": "01100100"
+      }
+    },
+    "digest_forged": {
+      "2": "00",
+      "4": "1010",
+      "8": "01100100"
+    }
+  },
+  {
+    "file": "access_check.py",
+    "size_original": 765,
+    "size_modified": 773,
+    "digest_original": {
+      "2": "11",
+      "4": "0101",
+      "8": "01000010"
+    },
+    "digest_modified": {
+      "2": "01",
+      "4": "0000",
+      "8": "00010111"
+    },
+    "collisions": {
+      "2": {
+        "attempts": 13,
+        "seconds": 0.0038,
+        "method": "Текст: коментар '#' в кінці файлу",
+        "nonce": "0000000c",
+        "size": 801,
+        "digest": "11"
+      },
+      "4": {
+        "attempts": 12,
+        "seconds": 0.0037,
+        "method": "Текст: коментар '#' в кінці файлу",
+        "nonce": "0000000b",
+        "size": 801,
+        "digest": "0101"
+      },
+      "8": {
+        "attempts": 172,
+        "seconds": 0.0215,
+        "method": "Текст: коментар '#' в кінці файлу",
+        "nonce": "000000ab",
+        "size": 801,
+        "digest": "01000010"
+      }
+    },
+    "digest_forged": {
+      "2": "01",
+      "4": "1001",
+      "8": "01000010"
+    }
+  },
+  {
+    "file": "badge.png",
+    "size_original": 7954,
+    "size_modified": 8150,
+    "digest_original": {
+      "2": "00",
+      "4": "0111",
+      "8": "01111000"
+    },
+    "digest_modified": {
+      "2": "10",
+      "4": "1001",
+      "8": "01110110"
+    },
+    "collisions": {
+      "2": {
+        "attempts": 5,
+        "seconds": 0.0203,
+        "method": "PNG: чанк tEXt перед IEND",
+        "nonce": "00000004",
+        "size": 8184,
+        "digest": "00"
+      },
+      "4": {
+        "attempts": 3,
+        "seconds": 0.0123,
+        "method": "PNG: чанк tEXt перед IEND",
+        "nonce": "00000002",
+        "size": 8184,
+        "digest": "0111"
+      },
+      "8": {
+        "attempts": 23,
+        "seconds": 0.0149,
+        "method": "PNG: чанк tEXt перед IEND",
+        "nonce": "00000016",
+        "size": 8184,
+        "digest": "01111000"
+      }
+    },
+    "digest_forged": {
+      "2": "11",
+      "4": "0111",
+      "8": "01111000"
+    }
+  },
+  {
+    "file": "bird.jpg",
+    "size_original": 48753,
+    "size_modified": 67853,
+    "digest_original": {
+      "2": "10",
+      "4": "0000",
+      "8": "00100011"
+    },
+    "digest_modified": {
+      "2": "11",
+      "4": "1101",
+      "8": "00110000"
+    },
+    "collisions": {
+      "2": {
+        "attempts": 9,
+        "seconds": 0.1625,
+        "method": "JPEG: сегмент COM перед EOI",
+        "nonce": "00000008",
+        "size": 67871,
+        "digest": "10"
+      },
+      "4": {
+        "attempts": 8,
+        "seconds": 0.1526,
+        "method": "JPEG: сегмент COM перед EOI",
+        "nonce": "00000007",
+        "size": 67871,
+        "digest": "0000"
+      },
+      "8": {
+        "attempts": 479,
+        "seconds": 0.1568,
+        "method": "JPEG: сегмент COM перед EOI",
+        "nonce": "000001de",
+        "size": 67871,
+        "digest": "00100011"
+      }
+    },
+    "digest_forged": {
+      "2": "00",
+      "4": "0001",
+      "8": "00100011"
+    }
+  }
+]

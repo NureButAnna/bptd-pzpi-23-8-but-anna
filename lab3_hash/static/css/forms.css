@@ -1,0 +1,38 @@
+/* Елементи введення: поля, зона завантаження файлу, кнопки, перемикачі */
+
+label { display: block; font-size: 13px; color: var(--muted); margin: 12px 0 6px; }
+
+input[type=text], textarea {
+  width: 100%; font: 13px/1.4 var(--mono); color: var(--text);
+  border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; background: var(--panel);
+}
+textarea { resize: vertical; min-height: 64px; word-break: break-all; }
+input:focus, textarea:focus { outline: none; border-color: var(--accent); background: #fff; }
+
+/* Зона завантаження файлу (drag & drop) */
+.drop {
+  display: block; margin: 0; padding: 18px; text-align: center; font-size: 13px; color: var(--muted);
+  border: 1.5px dashed #cfd5e2; border-radius: 10px; background: var(--panel); cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.drop:hover, .drop.over { border-color: var(--accent); background: var(--accent-soft); }
+.drop strong { display: block; color: var(--text); font-weight: 500; word-break: break-all; }
+.drop input { display: none; }
+
+/* Кнопки */
+.btn {
+  margin-top: 16px; padding: 10px 18px; border: 0; border-radius: 8px;
+  background: var(--accent); color: #fff; font: inherit; font-weight: 500; cursor: pointer;
+}
+.row .btn { margin-top: 0; }
+.btn:hover { filter: brightness(1.08); }
+.btn:disabled { opacity: .5; cursor: default; }
+
+/* Сегментований перемикач (довжина дайджесту, розмір ключа) */
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button {
+  border: 0; background: #fff; padding: 7px 14px; font: inherit; font-size: 13px;
+  color: var(--muted); cursor: pointer;
+}
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
